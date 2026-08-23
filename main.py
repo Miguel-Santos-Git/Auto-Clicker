@@ -1,12 +1,10 @@
-from tkinter import PhotoImage
 import customtkinter as ctk # library custom tkinter
 from pynput.mouse import Controller, Button as MouseButton # mouse library
 import keyboard # keyboard detect library
 import threading # threading maneger library
 import time # library for wait seconds
-import os
 
-# ===== CONFIG =====
+# ===== CONFIGs =====
 delay = 100 # ms, delay between a click and other
 key = "f6" # key to active auto clicker
 active = False # variable to controller if active or no
@@ -22,9 +20,8 @@ def active_click(goal=None): # active the auto click
         active = not active # change active to true-false or false-true
     else:
         active = goal # set active to goal
-
+    
     update_status() # update status for interface
-    print(f"Auto click is {active}") # print active
 
 def start_click(): # funcition to start auto clicker
     active_click(True)
@@ -34,7 +31,7 @@ def stop_click(): #  funcition to stop auto clicker
 
 def click_loop(): # click loop funcition
     global active, delay # gets global variables
-    while True: # forever
+    while True:
         if active: # if the auto click is active
             mouse.click(MouseButton.left) # click
         time.sleep(delay / 1000) # wait a miliseconds 
@@ -77,7 +74,7 @@ def update_status(): # function to update status(interface)
         stop_button.configure(state="disabled") # disabled the stop button
 
 # ===== THREAD =====
-threading.Thread(target=click_loop, daemon=True).start() # create a loop in other threading 
+threading.Thread(target=click_loop, daemon=True).start() # create a click loop in other threading 
 
 # ===== HOTKEY =====
 keyboard.add_hotkey(key, active_click) # connect the base key to the function
@@ -88,11 +85,11 @@ ctk.set_appearance_mode("dark") # set inteface mode to dark
 
 app = ctk.CTk() # create a inteface
 app.geometry("420x320") # set the interface size
-app.title("Auto Clicker") # set interface title
+app.title("Miguel Auto Clicker") # set interface title
 app.resizable(False,False) # block adjust the interface size
 
 # TITLE
-title = ctk.CTkLabel(app, text="Miguel_S_ Auto Clicker v2.0", font=("Segoe UI", 22)) # create custom title
+title = ctk.CTkLabel(app, text="Miguel Auto Clicker v3.0", font=("Segoe UI", 24)) # create custom title
 title.pack(pady=(15, 5)) # set custom title position
 
 # STATUS
